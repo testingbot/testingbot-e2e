@@ -17,6 +17,7 @@ import { cpSync, existsSync, readFileSync, rmSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { stripVTControlCharacters } from 'node:util';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const parallel = Number(process.env.TESTINGBOT_PARALLEL ?? 2);
@@ -64,7 +65,7 @@ function e2eRun(dir, targets) {
       process.stdout.write(chunk);
     });
     child.on('error', reject);
-    child.on('close', (code) => resolve({ code, runId: /\brun ([0-9a-f-]{36})\b/.exec(output)?.[1] }));
+    child.on('close', (code) => resolve({ code, runId: /\brun ([0-9a-f-]{36})\b/.exec(stripVTControlCharacters(output))?.[1] }));
   });
 }
 
