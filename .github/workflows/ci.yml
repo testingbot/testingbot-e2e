@@ -27,8 +27,8 @@ jobs:
       matrix:
         node: ['22', '24']
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
           cache: npm
@@ -58,9 +58,9 @@ jobs:
       - name: Skip without TestingBot credentials
         if: env.TESTINGBOT_KEY == '' || env.TESTINGBOT_SECRET == ''
         run: echo "::notice::Set the TESTINGBOT_KEY and TESTINGBOT_SECRET repository secrets to run the live tests."
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: env.TESTINGBOT_KEY != '' && env.TESTINGBOT_SECRET != ''
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         if: env.TESTINGBOT_KEY != '' && env.TESTINGBOT_SECRET != ''
         with:
           node-version: '24'
@@ -72,7 +72,7 @@ jobs:
         run: npm run test:live -- ${{ (github.event.inputs.suite == 'web' && '--web') || (github.event.inputs.suite == 'mobile' && '--mobile') || '' }}
       - name: Keep the traces
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: e2e-results
           path: e2e-results/
