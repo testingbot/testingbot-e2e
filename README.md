@@ -327,6 +327,26 @@ CI runs the unit tests on every push and pull request. When the repository
 has the `TESTINGBOT_KEY` and `TESTINGBOT_SECRET` secrets, it also runs the
 live harness on `main`, nightly, and on demand.
 
+### Release
+
+Releases publish to npm from GitHub Actions
+([`release.yml`](.github/workflows/release.yml)) through
+[trusted publishing](https://docs.npmjs.com/trusted-publishers): npm accepts
+the workflow's OIDC token, so no npm token is stored anywhere, and every
+version carries a provenance statement linking it to the commit it was built
+from.
+
+```bash
+npm version 0.2.0 --no-git-tag-version   # or patch / minor / major
+git commit -am "Release 0.2.0" && git push
+gh release create v0.2.0 --generate-notes
+```
+
+The workflow checks that the tag is `v` plus the `package.json` version, runs
+the build and the unit tests, and publishes. A release marked as a
+prerelease (`--prerelease`, for a version such as `0.2.0-beta.1`) goes to
+the `next` dist-tag.
+
 ## License
 
 [Apache-2.0](LICENSE)
