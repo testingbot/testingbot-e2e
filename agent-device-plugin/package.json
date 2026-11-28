@@ -1,0 +1,12 @@
+{
+  "name": "@testingbot/agent-device-plugin",
+  "version": "0.21.42",
+  "description": "TestingBot real-device, simulator and emulator provider plugin for agent-device. Its version tracks the agent-device release it is built for.",
+  "type": "module",
+  "license": "Apache-2.0",
+  "exports": {
+    "./agent-device": {
+      "import": "./agent-device.js"
+    }
+  }
+}
