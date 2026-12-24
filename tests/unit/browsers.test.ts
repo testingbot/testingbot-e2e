@@ -60,6 +60,13 @@ describe('testingbotBrowsers', () => {
     expect(caps['tb:options']).not.toHaveProperty('maxduration');
   });
 
+  it('keeps a default when the config sets the capability to undefined', async () => {
+    const provider = testingbotBrowsers({ capabilities: { platform: undefined, build: undefined } });
+    const caps = capabilitiesOf((await provider.acquire(request().request)).cdpEndpoint);
+    expect(caps.platform).toBe('WIN11');
+    expect(caps['tb:options'].build).toBe('run123');
+  });
+
   it('fails without credentials, naming the variables', async () => {
     await expect(testingbotBrowsers().acquire(request({ env: {} }).request)).rejects.toThrow(/TESTINGBOT_KEY and TESTINGBOT_SECRET are not set/);
   });

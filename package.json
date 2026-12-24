@@ -41,9 +41,9 @@
     "test:live": "node tests/live/run.mjs"
   },
   "peerDependencies": {
-    "e2e": ">=0.25.0 <1",
-    "@e2e-dev/web": ">=0.17.0 <1",
-    "@e2e-dev/mobile": ">=0.12.9 <1"
+    "e2e": ">=0.25.0 <1 || >=0.27.0-0 <1",
+    "@e2e-dev/web": ">=0.17.0 <1 || >=0.18.0-0 <1",
+    "@e2e-dev/mobile": ">=0.12.9 <0.14.0"
   },
   "peerDependenciesMeta": {
     "@e2e-dev/web": {
