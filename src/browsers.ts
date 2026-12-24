@@ -1,6 +1,6 @@
 /** TestingBot's hosted Chrome and Edge as a `BrowserProvider` for the web engine. */
 import type { BrowserProvider } from '@e2e-dev/web';
-import { ConfigurationError, obj, rejectUnknownKeys, validateJsonValue } from 'e2e/engine';
+import { ConfigurationError, rejectUnknownKeys, validateJsonValue } from 'e2e/engine';
 import { testingbotCredentials } from './credentials.ts';
 import { defaultSessionName } from './dashboard.ts';
 
@@ -62,7 +62,7 @@ export function testingbotBrowsers(options: TestingBotBrowsersOptions = {}): Bro
     throw new ConfigurationError('INVALID_CONFIG', 'testingbotBrowsers: `capabilities` must be an object of capabilities and `tb:options` fields');
   }
   // An undefined value would replace a default and then vanish from the JSON.
-  const defined = obj(capabilities) as Record<string, unknown>;
+  const defined = Object.fromEntries(Object.entries(capabilities).filter(([, value]) => value !== undefined));
   for (const [key, value] of Object.entries(defined)) {
     try {
       validateJsonValue(value, `testingbotBrowsers: \`capabilities.${key}\``);
